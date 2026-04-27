@@ -1,0 +1,124 @@
+{
+  "info": {
+    "_postman_id": "e26b6e98-4280-4cd2-9d17-bf1be4000938",
+    "name": "Product Service API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Public Endpoints",
+      "item": [
+        {
+          "name": "Get All Active Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/products",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "products"],
+              "query": [
+                {"key": "skip", "value": "0"},
+                {"key": "limit", "value": "100"},
+                {"key": "category", "value": "", "disabled": true},
+                {"key": "base_type", "value": "", "disabled": true},
+                {"key": "min_price", "value": "", "disabled": true},
+                {"key": "max_price", "value": "", "disabled": true},
+                {"key": "in_stock", "value": "true", "disabled": true}
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/products/:id",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "products", ":id"],
+              "variable": [{"key": "id", "value": "1"}]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin Endpoints",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"LED-E27-10W\",\n  \"name\": \"LED лампа E27 10W\",\n  \"description\": \"Светодиодная лампа с цоколем E27\",\n  \"price\": 199.00,\n  \"stock_quantity\": 500,\n  \"category\": \"LED лампы\",\n  \"base_type\": \"E27\",\n  \"power\": 10,\n  \"image_url\": \"https://example.com/led-e27-10w.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/admin/products",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "admin", "products"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock_quantity\": 450,\n  \"price\": 189.00\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/admin/products/:id",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "admin", "products", ":id"],
+              "variable": [{"key": "id", "value": "1"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/admin/products/:id",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "admin", "products", ":id"],
+              "variable": [{"key": "id", "value": "1"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Products (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/admin/products",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "admin", "products"],
+              "query": [
+                {"key": "skip", "value": "0"},
+                {"key": "limit", "value": "100"}
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "BASE_URL", "value": "http://localhost:8081"}
+  ]
+}

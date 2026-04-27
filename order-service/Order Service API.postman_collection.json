@@ -1,0 +1,93 @@
+{
+  "info": {
+    "_postman_id": "cff3b0fb-f98e-4da0-8f6f-418c09736536",
+    "name": "Order Service API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"Иванов Иван Иванович\",\n  \"customer_phone\": \"+79991234567\",\n  \"customer_email\": \"ivan@example.com\",\n  \"delivery_address\": \"г. Москва, ул. Ленина, 25\",\n  \"city\": \"Москва\",\n  \"street\": \"Ленина\",\n  \"building\": \"25\",\n  \"entrance\": \"3\",\n  \"floor\": \"5\",\n  \"apartment\": \"42\",\n  \"delivery_method\": \"courier\",\n  \"payment_method\": \"card\",\n  \"items\": [\n    {\"product_id\": 1, \"quantity\": 2},\n    {\"product_id\": 2, \"quantity\": 1}\n  ],\n  \"comment\": \"Позвонить за час до доставки\",\n  \"promo_code\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/api/v1/orders",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "v1", "orders"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/api/v1/orders",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "v1", "orders"],
+          "query": [
+            {"key": "skip", "value": "0"},
+            {"key": "limit", "value": "100"},
+            {"key": "status", "value": "", "disabled": true}
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Order by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/api/v1/orders/:id",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "v1", "orders", ":id"],
+          "variable": [{"key": "id", "value": "1"}]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Order Status",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"processing\"\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/api/v1/orders/:id/status",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "v1", "orders", ":id", "status"],
+          "variable": [{"key": "id", "value": "1"}]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cancel Order",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/api/v1/orders/:id",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "v1", "orders", ":id"],
+          "variable": [{"key": "id", "value": "1"}]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {"key": "BASE_URL", "value": "http://localhost:8082"}
+  ]
+}
